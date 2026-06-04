@@ -1,0 +1,58 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShippingGateway.Application", "ShippingGateway.Application\ShippingGateway.Application.csproj", "{F848EBF1-7761-4F70-9048-EA6BB635193A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShippingGateway.Domain", "ShippingGateway.Domain\ShippingGateway.Domain.csproj", "{AC5224CF-F61F-4738-A46C-9C9BDC40D283}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShippingGateway.Infrastructure", "ShippingGateway.Infrastructure\ShippingGateway.Infrastructure.csproj", "{4FB2A12E-C69B-4D26-AC40-A2455224A15B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShippingGateway.Tests", "ShippingGateway.Tests\ShippingGateway.Tests.csproj", "{5B630937-7D72-43F6-9D9C-23273FC19912}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShippingGateway.Api", "ShippingGateway.Api\ShippingGateway.Api.csproj", "{03403F00-BBF8-40D0-8AC8-29E5EF286461}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShippingGateway.Web", "ShippingGateway.Web\ShippingGateway.Web.csproj", "{671B8ECB-8149-4201-8ED1-B699A23899E7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShippingGateway.Infrastructure.Data", "ShippingGateway.Infrastructure.Data\ShippingGateway.Infrastructure.Data.csproj", "{676A28E3-01B3-4EB9-B5CB-EE6C9EBD9DAB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F848EBF1-7761-4F70-9048-EA6BB635193A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F848EBF1-7761-4F70-9048-EA6BB635193A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F848EBF1-7761-4F70-9048-EA6BB635193A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F848EBF1-7761-4F70-9048-EA6BB635193A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AC5224CF-F61F-4738-A46C-9C9BDC40D283}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AC5224CF-F61F-4738-A46C-9C9BDC40D283}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AC5224CF-F61F-4738-A46C-9C9BDC40D283}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AC5224CF-F61F-4738-A46C-9C9BDC40D283}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4FB2A12E-C69B-4D26-AC40-A2455224A15B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4FB2A12E-C69B-4D26-AC40-A2455224A15B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4FB2A12E-C69B-4D26-AC40-A2455224A15B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4FB2A12E-C69B-4D26-AC40-A2455224A15B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5B630937-7D72-43F6-9D9C-23273FC19912}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B630937-7D72-43F6-9D9C-23273FC19912}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B630937-7D72-43F6-9D9C-23273FC19912}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B630937-7D72-43F6-9D9C-23273FC19912}.Release|Any CPU.Build.0 = Release|Any CPU
+		{03403F00-BBF8-40D0-8AC8-29E5EF286461}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{03403F00-BBF8-40D0-8AC8-29E5EF286461}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{03403F00-BBF8-40D0-8AC8-29E5EF286461}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{03403F00-BBF8-40D0-8AC8-29E5EF286461}.Release|Any CPU.Build.0 = Release|Any CPU
+		{671B8ECB-8149-4201-8ED1-B699A23899E7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{671B8ECB-8149-4201-8ED1-B699A23899E7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{671B8ECB-8149-4201-8ED1-B699A23899E7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{671B8ECB-8149-4201-8ED1-B699A23899E7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{676A28E3-01B3-4EB9-B5CB-EE6C9EBD9DAB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{676A28E3-01B3-4EB9-B5CB-EE6C9EBD9DAB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{676A28E3-01B3-4EB9-B5CB-EE6C9EBD9DAB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{676A28E3-01B3-4EB9-B5CB-EE6C9EBD9DAB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

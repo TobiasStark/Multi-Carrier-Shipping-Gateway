@@ -1,0 +1,232 @@
+@page "/create-shipment"
+@rendermode InteractiveServer
+@using ShippingGateway.Application.DTOs
+@using ShippingGateway.Web.Services
+@inject ShipmentService ShipmentService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Create Shipment</PageTitle>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h3 class="mb-0">Create New Shipment</h3>
+                    @if (ShipmentService.IsAuthenticated)
+                    {
+                        <span class="badge bg-success">Authenticated</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning">Not Authenticated</span>
+                    }
+                </div>
+                <div class="card-body">
+                    @if (!ShipmentService.IsAuthenticated)
+                    {
+                        <div class="alert alert-info">
+                            <h5 class="alert-heading">Login Required</h5>
+                            <p>Please login to create shipments.</p>
+                            <EditForm Model="@loginModel" OnValidSubmit="HandleLogin">
+                                <div class="mb-3">
+                                    <label class="form-label">Username</label>
+                                    <InputText @bind-Value="loginModel.Username" class="form-control" />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Password</label>
+                                    <InputText type="password" @bind-Value="loginModel.Password" class="form-control" />
+                                </div>
+                                <button type="submit" class="btn btn-primary" disabled="@isLoggingIn">
+                                    @if (isLoggingIn)
+                                    {
+                                        <span class="spinner-border spinner-border-sm me-2"></span>
+                                    }
+                                    Login
+                                </button>
+                            </EditForm>
+                        </div>
+                    }
+                    else
+                    {
+                        <EditForm Model="@shipment" OnValidSubmit="HandleValidSubmit">
+                            <DataAnnotationsValidator />
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Recipient Name *</label>
+                                <InputText @bind-Value="shipment.RecipientName" class="form-control" placeholder="Enter recipient name" />
+                                <ValidationMessage For="@(() => shipment.RecipientName)" class="text-danger" />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Country *</label>
+                                <InputSelect @bind-Value="shipment.Country" class="form-select">
+                                    <option value="">-- Select Country --</option>
+                                    <option value="DE">Germany (DE) - DHL/Hermes</option>
+                                    <option value="US">United States (US) - UPS</option>
+                                    <option value="CA">Canada (CA) - UPS</option>
+                                    <option value="AT">Austria (AT) - Hermes</option>
+                                    <option value="CH">Switzerland (CH) - Hermes</option>
+                                </InputSelect>
+                                <ValidationMessage For="@(() => shipment.Country)" class="text-danger" />
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Weight (kg) *</label>
+                                    <InputNumber @bind-Value="shipment.WeightKg" class="form-control" placeholder="0.0" />
+                                    <ValidationMessage For="@(() => shipment.WeightKg)" class="text-danger" />
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Length (cm) *</label>
+                                    <InputNumber @bind-Value="shipment.LengthCm" class="form-control" placeholder="0.0" />
+                                    <ValidationMessage For="@(() => shipment.LengthCm)" class="text-danger" />
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Width (cm) *</label>
+                                    <InputNumber @bind-Value="shipment.WidthCm" class="form-control" placeholder="0.0" />
+                                    <ValidationMessage For="@(() => shipment.WidthCm)" class="text-danger" />
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Height (cm) *</label>
+                                    <InputNumber @bind-Value="shipment.HeightCm" class="form-control" placeholder="0.0" />
+                                    <ValidationMessage For="@(() => shipment.HeightCm)" class="text-danger" />
+                                </div>
+                            </div>
+
+                            @if (isLoading)
+                            {
+                                <div class="text-center my-3">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <p class="mt-2">Creating shipment...</p>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        Create Shipment
+                                    </button>
+                                    <button type="button" class="btn btn-secondary" @onclick="ResetForm">
+                                        Clear Form
+                                    </button>
+                                    <button type="button" class="btn btn-outline-danger" @onclick="HandleLogout">
+                                        Logout
+                                    </button>
+                                </div>
+                            }
+                        </EditForm>
+                    }
+
+                    @if (result != null)
+                    {
+                        <div class="mt-4">
+                            @if (result.Success)
+                            {
+                                <div class="alert alert-success">
+                                    <h5 class="alert-heading">Shipment Created Successfully!</h5>
+                                    <hr>
+                                    <p><strong>Provider:</strong> @result.Provider</p>
+                                    <p><strong>Tracking Number:</strong> <code>@result.TrackingNumber</code></p>
+                                    <p class="mb-0">@result.Message</p>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert alert-danger">
+                                    <h5 class="alert-heading">Error</h5>
+                                    <p>@result.Message</p>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private CreateShipmentRequest shipment = new();
+    private CreateShipmentResponse? result;
+    private bool isLoading = false;
+    private bool isLoggingIn = false;
+    private LoginModel loginModel = new();
+
+    private async Task HandleLogin()
+    {
+        isLoggingIn = true;
+        try
+        {
+            var success = await ShipmentService.LoginAsync(loginModel.Username, loginModel.Password);
+            if (!success)
+            {
+                result = new CreateShipmentResponse
+                {
+                    Success = false,
+                    Message = "Login failed. Please check your credentials."
+                };
+            }
+        }
+        catch (Exception ex)
+        {
+            result = new CreateShipmentResponse
+            {
+                Success = false,
+                Message = $"Login error: {ex.Message}"
+            };
+        }
+        finally
+        {
+            isLoggingIn = false;
+        }
+    }
+
+    private void HandleLogout()
+    {
+        ShipmentService.Logout();
+        loginModel = new LoginModel();
+        result = null;
+        StateHasChanged();
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        isLoading = true;
+        result = null;
+        
+        try
+        {
+            result = await ShipmentService.CreateShipmentAsync(shipment);
+        }
+        catch (Exception ex)
+        {
+            result = new CreateShipmentResponse
+            {
+                Success = false,
+                Message = $"An error occurred: {ex.Message}"
+            };
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void ResetForm()
+    {
+        shipment = new CreateShipmentRequest();
+        result = null;
+    }
+
+    public class LoginModel
+    {
+        public string Username { get; set; } = string.Empty;
+        public string Password { get; set; } = string.Empty;
+    }
+}

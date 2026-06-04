@@ -1,0 +1,38 @@
+﻿@page "/"
+@rendermode InteractiveServer
+
+<PageTitle>Shipping Gateway</PageTitle>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <h1 class="display-4 mb-4">Multi-Carrier Shipping Gateway</h1>
+            <p class="lead mb-4">
+                Automatically select the best shipping provider based on shipment details.
+            </p>
+            <div class="card-deck mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">DHL</h5>
+                        <p class="card-text">Germany shipments up to 20kg</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">UPS</h5>
+                        <p class="card-text">US & Canada shipments up to 50kg</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Hermes</h5>
+                        <p class="card-text">DE, AT, CH shipments up to 15kg</p>
+                    </div>
+                </div>
+            </div>
+            <a href="/create-shipment" class="btn btn-primary btn-lg">
+                Create New Shipment
+            </a>
+        </div>
+    </div>
+</div>
